@@ -1,0 +1,34 @@
+﻿@model IEnumerable<GestaoDeBiblioteca.Models.Categoria>
+
+@{
+	ViewData["Title"] = "Categorias";
+}
+
+<h2>Lista de Categorias</h2>
+
+<p>
+	<a asp-action="Create" class="btn btn-info">Nova Categoria</a>
+</p>
+
+<table class="table table-bordered table-hover">
+	<thead class="table-light">
+		<tr>
+			<th>@Html.DisplayNameFor(model => model.Nome)</th>
+			<th style="width: 200px;">Ações</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>@Html.DisplayFor(modelItem => item.Nome)</td>
+				<td>
+					<div class="btn-group" role="group">
+						<a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm text-dark">Editar</a>
+						<a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Excluir</a>
+					</div>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

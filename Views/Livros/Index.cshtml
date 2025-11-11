@@ -1,0 +1,41 @@
+﻿@model IEnumerable<GestaoDeBiblioteca.Models.Livro>
+
+@{
+	ViewData["Title"] = "Livros";
+}
+
+<h2>Lista de Livros</h2>
+
+<p>
+	<a asp-action="Create" class="btn btn-info">Novo Livro</a>
+</p>
+
+<table class="table table-bordered table-hover">
+	<thead class="table-light">
+		<tr>
+			<th>@Html.DisplayNameFor(model => model.Titulo)</th>
+			<th>@Html.DisplayNameFor(model => model.Autor)</th>
+			<th>@Html.DisplayNameFor(model => model.Estoque)</th>
+			<th>@Html.DisplayNameFor(model => model.Categoria.Nome)</th>
+			<th style="width: 200px;">Ações</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>@Html.DisplayFor(modelItem => item.Titulo)</td>
+				<td>@Html.DisplayFor(modelItem => item.Autor)</td>
+				<td>@Html.DisplayFor(modelItem => item.Estoque)</td>
+				<td>@Html.DisplayFor(modelItem => item.Categoria.Nome)</td>
+				<td>
+					<div class="btn-group" role="group">
+						<a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm text-dark">Editar</a>
+						<a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm text-white">Detalhes</a>
+						<a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Excluir</a>
+					</div>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

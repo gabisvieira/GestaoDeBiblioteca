@@ -1,0 +1,49 @@
+﻿@model GestaoDeBiblioteca.Models.Emprestimo
+
+@{
+	ViewData["Title"] = "Editar Empréstimo";
+}
+
+<h2>Editar Empréstimo</h2>
+
+<div class="card p-4 shadow-sm" style="background-color: #D6FFFF;">
+	<form asp-action="Edit">
+		<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+		<input type="hidden" asp-for="Id" />
+
+		<div class="mb-3">
+			<label asp-for="LivroId" class="form-label fw-bold">Livro</label>
+			<select asp-for="LivroId" asp-items="ViewBag.LivroId" class="form-select"></select>
+			<span asp-validation-for="LivroId" class="text-danger"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="AlunoId" class="form-label fw-bold">Aluno</label>
+			<select asp-for="AlunoId" asp-items="ViewBag.AlunoId" class="form-select"></select>
+			<span asp-validation-for="AlunoId" class="text-danger"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="DataEmprestimo" class="form-label fw-bold"></label>
+			<input asp-for="DataEmprestimo" class="form-control" />
+			<span asp-validation-for="DataEmprestimo" class="text-danger"></span>
+		</div>
+
+		<div class="mb-3">
+			<label asp-for="DataDevolucao" class="form-label fw-bold"></label>
+			<input asp-for="DataDevolucao" class="form-control" />
+			<span asp-validation-for="DataDevolucao" class="text-danger"></span>
+		</div>
+
+		<div class="text-end">
+			<input type="submit" value="Salvar" class="btn btn-primary" />
+			<a asp-action="Index" class="btn btn-outline-secondary">Voltar</a>
+		</div>
+	</form>
+</div>
+
+@section Scripts {
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+}

@@ -1,0 +1,30 @@
+﻿@model GestaoDeBiblioteca.Models.Emprestimo
+
+@{
+	ViewData["Title"] = "Excluir Empréstimo";
+}
+
+<h2>Excluir Empréstimo</h2>
+<br />
+<h4>Você tem certeza que deseja excluir este empréstimo?</h4>
+
+<div class="card p-4 shadow-sm" style="background-color: #D6FFFF;">
+	<dl class="row">
+		<dt class="col-sm-2 fw-bold">Aluno</dt>
+		<dd class="col-sm-10">@Model.Aluno.Nome</dd>
+
+		<dt class="col-sm-2 fw-bold">Livro</dt>
+		<dd class="col-sm-10">@Model.Livro.Titulo</dd>
+
+		<dt class="col-sm-2 fw-bold">Data do Empréstimo</dt>
+		<dd class="col-sm-10">@Model.DataEmprestimo.ToShortDateString()</dd>
+	</dl>
+
+	<form asp-action="Delete" method="post">
+		<input type="hidden" asp-for="Id" />
+		<div class="text-end">
+			<button type="submit" class="btn btn-danger">Excluir</button>
+			<a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+		</div>
+	</form>
+</div>

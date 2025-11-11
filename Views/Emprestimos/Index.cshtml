@@ -1,0 +1,54 @@
+﻿@model IEnumerable<GestaoDeBiblioteca.Models.Emprestimo>
+
+@{
+	ViewData["Title"] = "Empréstimos";
+}
+
+<h2>Lista de Empréstimos</h2>
+
+<p>
+	<a asp-action="Create" class="btn btn-info">Novo Empréstimo</a>
+</p>
+
+<table class="table table-bordered table-hover">
+	<thead class="table-light">
+		<tr>
+			<th>@Html.DisplayNameFor(model => model.Livro.Titulo)</th>
+			<th>@Html.DisplayNameFor(model => model.Aluno.Nome)</th>
+			<th>@Html.DisplayNameFor(model => model.DataEmprestimo)</th>
+			<th>@Html.DisplayNameFor(model => model.DataDevolucao)</th>
+			<th style="width: 220px;">Ações</th>
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>@Html.DisplayFor(modelItem => item.Livro.Titulo)</td>
+				<td>@Html.DisplayFor(modelItem => item.Aluno.Nome)</td>
+				<td>@item.DataEmprestimo.ToString("dd/MM/yyyy")</td>
+				<td>
+					@if (item.DataDevolucao == null)
+					{
+						<span class="badge bg-warning text-dark">Em andamento</span>
+					}
+					else
+					{
+						@item.DataDevolucao.Value.ToString("dd/MM/yyyy")
+					}
+				</td>
+				<td>
+					<div class="btn-group" role="group">
+						<a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm text-dark">Editar</a>
+						<a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm">Excluir</a>
+
+						@if (item.DataDevolucao == null)
+						{
+							<a asp-action="Devolver" asp-route-id="@item.Id" class="btn btn-success btn-sm">Registrar Devolução</a>
+						}
+					</div>
+				</td>
+			</tr>
+		}
+	</tbody>
+</table>

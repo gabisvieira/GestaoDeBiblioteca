@@ -1,0 +1,40 @@
+html {
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+    position: relative;
+    min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+}
+
+.bg-verde-claro {
+    background-color: #39E1ED; /* verde pastel */
+}
+
+.navbar-light .navbar-nav .nav-link {
+    color: #2e2e2e !important; /* cor escura pros textos */
+    font-weight: 500;
+}
+
+    .navbar-light .navbar-nav .nav-link:hover {
+        color: #007f5f; /* verde mais forte ao passar o mouse */
+    }
+
+.navbar-light .navbar-brand {
+    color: #2e2e2e !important;
+    font-weight: bold;
+}
